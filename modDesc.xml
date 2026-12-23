@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="no" ?>
 <modDesc descVersion="107">
 	<author>Con_Gan</author>
-	<version>0.1.0.0</version>
+	<version>0.1.1.0</version>
 	<title>
 		<en>Pig Breeds Pack for RLRM</en>
 		<de>Schweinerassen-Paket für RLRM</de>
@@ -13,14 +13,14 @@ Every breed has its own coat, at every age: the red Duroc, the ginger Tamworth, 
 
 Breeds differ in size, feed, price and litter size: the commercial Large White and the hybrid sow have the biggest litters, the Duroc and the Pietrain sell the highest, the heritage breeds cost more to buy and their pork sells for a premium, and the little Kunekune eats very little.
 
-Requires Realistic Livestock - Ritter (FS25_RealisticLivestockRM). Refresh the animal dealer after loading the mod for the first time.]]></en>
+Requires Realistic Livestock - Ritter (FS25_RealisticLivestockRM). Weights, growth and values are set for RLRM 1.5. Refresh the animal dealer after loading the mod for the first time and after updating it.]]></en>
 		<de><![CDATA[Fügt Realistic Livestock - Ritter 12 echte Schweinerassen hinzu: Large White, Hybrid (Large White x Landrace), Duroc, Piétrain, Hampshire, Tamworth, Gloucestershire Old Spots, British Saddleback, Large Black, Oxford Sandy and Black, Middle White und Kunekune - jeweils als Sau und Eber, mit ausgewogenen Werten.
 
 Jede Rasse hat in jedem Alter ihr eigenes Fell: das rote Duroc, das rötliche Tamworth, die grau umrandeten schwarzen Flecken des Piétrain, der weiße Gürtel des Hampshire, der weiße Sattel des Saddleback, die schwarzen Flecken des Old Spots und die Flecken des Oxford Sandy and Black, und das Kunekune in fünf Farben.
 
 Die Rassen unterscheiden sich in Größe, Futter, Preis und Wurfgröße: das Large White und die Hybridsau haben die größten Würfe, Duroc und Piétrain bringen am meisten, die alten Rassen kosten mehr und ihr Fleisch erzielt einen Aufpreis, und das kleine Kunekune frisst sehr wenig.
 
-Benötigt Realistic Livestock - Ritter (FS25_RealisticLivestockRM). Nach dem ersten Laden des Mods den Tierhändler aktualisieren.]]></de>
+Benötigt Realistic Livestock - Ritter (FS25_RealisticLivestockRM). Gewichte, Wachstum und Werte sind auf RLRM 1.5 abgestimmt. Nach dem ersten Laden und nach jedem Update des Mods den Tierhändler aktualisieren.]]></de>
 	</description>
 	<iconFilename>icon.dds</iconFilename>
 	<multiplayer supported="true"/>

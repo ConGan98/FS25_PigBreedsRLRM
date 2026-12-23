@@ -13,13 +13,14 @@ balanced stats: weight, price, feed, how fast it grows, and how many piglets a s
 > belt or saddle, its white feet and its dark skin under black hair. The Kunekune and the Middle White are
 > smaller pigs with their own short snouts, and the lop-eared and semi-lop breeds have their own ears. The grown
 > boars have a body of their own, with tusks as they age. The sows still have the base game's body; see
-> [Known limits](#known-limits-0100).
+> [Known limits](#known-limits-0110).
 
 ## Requirements
 
 - **[Realistic Livestock – Ritter (FS25_RealisticLivestockRM)](https://github.com/rittermod/FS25_RealisticLivestockRM)** — **required.**
   This pack is a bridge for RLRM and does nothing on its own. It lists RLRM as a required mod, so the
-  game's mod screen warns you if RLRM isn't turned on.
+  game's mod screen warns you if RLRM isn't turned on. The breeds' weights, growth and values are set for
+  **RLRM 1.5** (1.5.0.0). With an older RLRM the prices won't match the table below.
 
 ## Installation
 
@@ -30,7 +31,13 @@ balanced stats: weight, price, feed, how fast it grows, and how many piglets a s
 ### ⚠ Important — refresh the animal dealer
 After loading the mod for the first time, **refresh the animal dealer** so the new breeds show up in
 the buy list. Until the dealer is refreshed it will keep showing its old stock and the new breeds
-won't appear.
+won't appear. Refresh it again after updating the pack, so its pigs are made at the new weights.
+
+### Updating from 0.1.0.0
+0.1.1.0 gives the breeds RLRM 1.5's real weights, growth and values (see [Weights and growth](#weights-and-growth)).
+In an existing save your pigs keep their saved weights and grow into the new ones, as RLRM 1.5 lets an
+animal behind on weight catch up. Until they do, a pig sold for meat fetches less. A sow's breeding value
+doesn't depend on her weight, so it doesn't change.
 
 ## Breeds in this pack
 
@@ -44,32 +51,50 @@ Each breed is available as a **sow** (female) and a **boar** (male).
 </p>
 
 <!-- BEGIN breed table -->
-| Breed | Type | Coat | Size | Ears | Snout | Sow / Boar | Litter | Feed | Buy → Sell (sow) |
-|-------|------|------|-----:|------|-------|-----------:|:------:|-----:|-----------------:|
-| Large White | commercial | white | 100 % | pricked | long | 180 / 230 kg | 13 (max 18) | 101 | 1180 → 1440 |
-| Hybrid (LW x LR) | commercial | white | 100 % | semi-lop | long | 170 / 215 kg | 14 (max 19) | 95 | 1185 → 1365 |
-| Duroc | commercial | red | 100 % | semi-lop | long | 170 / 230 kg | 10 (max 14) | 102 | 1240 → 1580 |
-| Pietrain | commercial | white, black spots with grey rings | 100 % | pricked | long | 160 / 215 kg | 10 (max 13) | 93 | 1235 → 1565 |
-| Hampshire | commercial | black, white belt | 100 % | pricked | long | 165 / 215 kg | 10 (max 14) | 97 | 1155 → 1470 |
-| Tamworth | heritage | ginger | 100 % | pricked | long | 150 / 195 kg | 8 (max 12) | 98 | 1170 → 1480 |
-| Gloucestershire Old Spots | heritage | white, black spots | 100 % | lop | long | 160 / 205 kg | 9 (max 13) | 103 | 1290 → 1565 |
-| British Saddleback | heritage | black, white saddle and hind feet | 100 % | lop | long | 165 / 210 kg | 11 (max 15) | 100 | 1210 → 1470 |
-| Large Black | heritage | black | 100 % | lop | long | 175 / 220 kg | 10 (max 14) | 110 | 1385 → 1625 |
-| Oxford Sandy and Black | heritage | sandy, black blotches, pale feet | 100 % | semi-lop | long | 145 / 185 kg | 9 (max 12) | 95 | 1240 → 1435 |
-| Middle White | heritage | white, pink skin | 88 % | pricked | short, dished | 125 / 160 kg | 9 (max 12) | 77 | 1100 → 1145 |
-| Kunekune | heritage | ginger, cream, black, black and white, brown | 70 % | semi-lop | short | 60 / 80 kg | 7 (max 10) | 42 | 270 → 255 |
-| *RLRM Landrace* | *base* | *white* | *100 %* | *pricked* | *long* | *165 / 205 kg* | *12 (max 16)* | *100* | *1100 → 1400* |
+| Breed | Type | Coat | Size | Ears | Snout | Sow / Boar | Litter | Feed | Pig / Sow value |
+|-------|------|------|-----:|------|-------|-----------:|:------:|-----:|----------------:|
+| Large White | commercial | white | 100 % | pricked | long | 295 / 360 kg | 13 (max 18) | 101 | 444 / 2105 |
+| Hybrid (LW x LR) | commercial | white | 100 % | semi-lop | long | 280 / 335 kg | 14 (max 19) | 95 | 422 / 2101 |
+| Duroc | commercial | red | 100 % | semi-lop | long | 280 / 360 kg | 10 (max 14) | 102 | 488 / 2198 |
+| Pietrain | commercial | white, black spots with grey rings | 100 % | pricked | long | 265 / 335 kg | 10 (max 13) | 93 | 483 / 2176 |
+| Hampshire | commercial | black, white belt | 100 % | pricked | long | 275 / 335 kg | 10 (max 14) | 98 | 458 / 2063 |
+| Tamworth | heritage | ginger | 100 % | pricked | long | 250 / 305 kg | 8 (max 12) | 98 | 456 / 2054 |
+| Gloucestershire Old Spots | heritage | white, black spots | 100 % | lop | long | 265 / 320 kg | 9 (max 13) | 103 | 483 / 2270 |
+| British Saddleback | heritage | black, white saddle and hind feet | 100 % | lop | long | 275 / 330 kg | 11 (max 15) | 101 | 458 / 2161 |
+| Large Black | heritage | black | 100 % | lop | long | 290 / 345 kg | 10 (max 14) | 110 | 505 / 2482 |
+| Oxford Sandy and Black | heritage | sandy, black blotches, pale feet | 100 % | semi-lop | long | 240 / 290 kg | 9 (max 12) | 95 | 438 / 2145 |
+| Middle White | heritage | white, pink skin | 88 % | pricked | short, dished | 205 / 250 kg | 9 (max 12) | 77 | 341 / 1829 |
+| Kunekune | heritage | ginger, cream, black, black and white, brown | 70 % | semi-lop | short | 100 / 125 kg | 7 (max 10) | 42 | 99 / 545 |
+| *RLRM Landrace* | *base* | *white* | *100 %* | *pricked* | *long* | *272.5 / 321 kg* | *12 (max 16)* | *100* | *432 / 1946* |
 <!-- END breed table -->
 
 Size is how big a grown pig of the breed looks, as a share of the base game's pig (see [Sizes](#sizes)).
 Weights are the grown sow's and boar's. Feed is how much a grown sow eats, on the same scale as RLRM's
-Landrace (100). Prices are a sow's buying price at a year and her selling price at two years.
+Landrace (100). **Pig / Sow value** is the breed's two values in RLRM 1.5, for a pig of average genes: a gilt's
+meat value at 6 months (a Kunekune's at 9 months), and a sow's breeding value at two years, in pig.
+
+RLRM pays the higher of the two, so a young sow usually sells for more than her meat value. An open Large White
+sow is worth about 599 at 6 months and 1053 at two years, about half of what she is worth in pig. A boar of
+average genes sells for his meat value. The dealer asks the animal's value plus a markup and a transport fee,
+and for an entire boar, what he would be worth castrated if that is more.
 
 - **Commercial breeds** grow fast and have big litters. The Large White and the Hybrid (Large White x
   Landrace) are the mother lines; the Duroc, Pietrain and Hampshire are sires that sell for more.
-- **Heritage breeds** cost more to buy and sell for more. They breed a month later, eat a little more for
-  their size and have smaller litters. The Middle White is small and eats little. The Kunekune is a small
+- **Heritage breeds** are worth more per kg than the mother lines. They breed a month later, eat a little more
+  for their size and have smaller litters. The Middle White is small and eats little. The Kunekune is a small
   grazing pig: cheap to buy and to keep, but it sells for much less.
+
+## Weights and growth
+
+The weights are the breeds' real weights, as RLRM 1.5 gives its own pigs: a Large White sow grows to
+295 kg, a Kunekune sow to 100 kg. Piglets grow on RLRM's Landrace growth curve, fast at first and fully
+grown at about three years. The Kunekune grows slowly, on RLRM's Black Pied curve, and is valued for meat
+at 9 months instead of 6. The heaviest a pig can get is 1.5 times its grown weight.
+
+A pig's meat value is RLRM's Landrace price per kg times the breed's price factor, for its weight at the
+age it is finished. A sow's breeding value is her meat value times 4.5, as on RLRM's own pigs, and more for
+a breed whose breeding gilts fetch a premium over its pork: the Large White and Hybrid mother lines, the
+Old Spots, Saddleback, Large Black, Oxford Sandy and Black, Middle White and Kunekune.
 
 ## Litter size
 
@@ -162,7 +187,7 @@ RLRM's ear tags and monitor are on every pig in this pack, as on RLRM's own pigs
 A pig in the livestock trailer wears its breed's coat, in the base game's trailer pose. A grown boar is his
 own model there too, with his testes and tusks by his age and whether he is castrated.
 
-## Known limits (0.1.0.0)
+## Known limits (0.1.1.0)
 
 - The sows have the base game's body, and the boar's is the sow's reshaped. The short snouts are the base game's
   snout reshaped.

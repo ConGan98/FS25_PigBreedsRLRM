@@ -14,6 +14,9 @@
 	     blender/pig_boars.py), his testes and tusks shown per animal by Script/BoarParts.lua.
 	  2. Each subType below is a full definition (gender, weights, prices, feed, reproduction) whose visuals are
 	     the breed slots with <textureIndexes> = the breed's coats. Each pig gets one of them and keeps it.
+	     Weights, <growth> and <valueAnchor> are set for RLRM 1.5 from its Landrace: real breed weights, its
+	     growth curve (the Kunekune RLRM's slow Black Pied one), meat = its money per kg x the breed's price
+	     factor x the weight at the finish age, a sow's breeding value = her meat x 4.5 x the breed's premium.
 	  3. The litter size is per breed (Script/Litter.lua; RLRM's own is per species).
 	  4. Sow first, then boar: RLRM picks a piglet's subType by index (sow + 1 = boar).
 -->
@@ -39,8 +42,9 @@
 
 	<animal type="PIG">
 
-		<!-- ===== Large White | commercial | sow 180 kg, boar 230 kg | litter 13 (max 18) | coats: large_white ===== -->
-		<subType subType="PIG_LARGE_WHITE" fillTypeName="PIG_LARGE_WHITE" gender="female" minWeight="1.45" targetWeight="180.0" maxWeight="1150.0" breed="LARGE_WHITE">
+		<!-- ===== Large White | commercial | sow 295 kg, boar 360 kg | litter 13 (max 18) | coats: large_white ===== -->
+		<subType subType="PIG_LARGE_WHITE" fillTypeName="PIG_LARGE_WHITE" gender="female" minWeight="1.45" targetWeight="295.0" maxWeight="445.0" breed="LARGE_WHITE">
+			<valueAnchor meat="444" herd="2105"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="10" image="store/pigLargeWhiteBaby.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|1|2" earTagLeft="0|0|0|0|0|0|0|1|1" earTagRight="0|0|0|0|0|0|0|2|0|0"><!-- newborn -->
 					<description>$l10n_pigbreed_desc_large_white</description>
@@ -71,21 +75,24 @@
 				</visual>
 			</visuals>
 			<reproduction minAgeMonth="6" durationMonth="4" minHealthFactor="0.75"/>
+			<growth><key ageMonth="0" value="0"/><key ageMonth="0.9" value="0.02"/><key ageMonth="6" value="0.44"/><key ageMonth="7.4" value="0.55"/><key ageMonth="12.5" value="0.77"/><key ageMonth="17.5" value="0.9"/><key ageMonth="22.5" value="0.98"/><key ageMonth="39" value="1"/></growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.2"/>
-			<buyPrice><key ageMonth="0" value="60"/><key ageMonth="12" value="1180"/></buyPrice>
-			<sellPrice><key ageMonth="0" value="40"/><key ageMonth="6" value="410"/><key ageMonth="24" value="1440"/></sellPrice>
-			<transportPrice><key ageMonth="0" value="40"/><key ageMonth="6" value="105"/><key ageMonth="12" value="155"/></transportPrice>
+			<!-- RLRM 1.5 prices on valueAnchor and reads neither curve: they stay for the base game and other mods -->
+			<buyPrice><key ageMonth="0" value="60"/><key ageMonth="12" value="1170"/></buyPrice>
+			<sellPrice><key ageMonth="0" value="40"/><key ageMonth="6" value="410"/><key ageMonth="24" value="1430"/></sellPrice>
+			<transportPrice><key ageMonth="0" value="12"/><key ageMonth="6" value="29"/></transportPrice>
 			<input>
 				<straw><key ageMonth="0" value="5"/><key ageMonth="6" value="21"/></straw>
 				<water><key ageMonth="0" value="8"/><key ageMonth="6" value="36"/><key ageMonth="24" value="78"/></water>
-				<food><key ageMonth="0" value="15"/><key ageMonth="6" value="56"/><key ageMonth="24" value="101"/></food>
+				<food><key ageMonth="0" value="15"/><key ageMonth="6" value="55"/><key ageMonth="24" value="101"/></food>
 			</input>
 			<output>
-				<manure><key ageMonth="0" value="15"/><key ageMonth="6" value="46"/></manure>
+				<manure><key ageMonth="0" value="15"/><key ageMonth="6" value="45"/></manure>
 				<liquidManure><key ageMonth="0" value="35"/><key ageMonth="6" value="86"/></liquidManure>
 			</output>
 		</subType>
-		<subType subType="BOAR_LARGE_WHITE" fillTypeName="BOAR_LARGE_WHITE" gender="male" minWeight="1.49" targetWeight="230.0" maxWeight="1350.0" breed="LARGE_WHITE">
+		<subType subType="BOAR_LARGE_WHITE" fillTypeName="BOAR_LARGE_WHITE" gender="male" minWeight="1.49" targetWeight="360.0" maxWeight="540.0" breed="LARGE_WHITE">
+			<valueAnchor meat="656"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="10" image="store/pigLargeWhiteBaby.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|1|2" earTagLeft="0|0|0|0|0|0|0|1|1" earTagRight="0|0|0|0|0|0|0|2|0|0"><!-- newborn -->
 					<description>$l10n_pigbreed_desc_large_white</description>
@@ -113,10 +120,12 @@
 				</visual>
 			</visuals>
 			<reproduction minAgeMonth="8" supported="false"/>
+			<growth><key ageMonth="0" value="0"/><key ageMonth="0.9" value="0.02"/><key ageMonth="5.3" value="0.36"/><key ageMonth="7.5" value="0.46"/><key ageMonth="12" value="0.68"/><key ageMonth="18" value="0.82"/><key ageMonth="24" value="0.94"/><key ageMonth="32" value="1"/></growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.2"/>
+			<!-- RLRM 1.5 prices on valueAnchor and reads neither curve: they stay for the base game and other mods -->
 			<buyPrice><key ageMonth="0" value="70"/><key ageMonth="12" value="1535"/></buyPrice>
 			<sellPrice><key ageMonth="0" value="55"/><key ageMonth="6" value="500"/><key ageMonth="24" value="1740"/></sellPrice>
-			<transportPrice><key ageMonth="0" value="40"/><key ageMonth="6" value="130"/><key ageMonth="12" value="265"/></transportPrice>
+			<transportPrice><key ageMonth="0" value="16"/><key ageMonth="6" value="36"/><key ageMonth="24" value="35"/></transportPrice>
 			<input>
 				<straw><key ageMonth="0" value="5"/><key ageMonth="6" value="21"/></straw>
 				<water><key ageMonth="0" value="9"/><key ageMonth="6" value="37"/><key ageMonth="24" value="85"/></water>
@@ -128,8 +137,9 @@
 			</output>
 		</subType>
 
-		<!-- ===== Hybrid (LW x LR) | commercial | sow 170 kg, boar 215 kg | litter 14 (max 19) | coats: hybrid ===== -->
-		<subType subType="PIG_HYBRID" fillTypeName="PIG_HYBRID" gender="female" minWeight="1.4" targetWeight="170.0" maxWeight="1080.0" breed="HYBRID">
+		<!-- ===== Hybrid (LW x LR) | commercial | sow 280 kg, boar 335 kg | litter 14 (max 19) | coats: hybrid ===== -->
+		<subType subType="PIG_HYBRID" fillTypeName="PIG_HYBRID" gender="female" minWeight="1.4" targetWeight="280.0" maxWeight="420.0" breed="HYBRID">
+			<valueAnchor meat="422" herd="2101"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="19" image="store/pigHybridBaby.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|1|2" earTagLeft="0|0|0|0|0|0|0|1|1" earTagRight="0|0|0|0|0|0|0|2|0|0"><!-- newborn -->
 					<description>$l10n_pigbreed_desc_hybrid</description>
@@ -160,13 +170,15 @@
 				</visual>
 			</visuals>
 			<reproduction minAgeMonth="6" durationMonth="4" minHealthFactor="0.75"/>
+			<growth><key ageMonth="0" value="0"/><key ageMonth="0.9" value="0.02"/><key ageMonth="6" value="0.44"/><key ageMonth="7.4" value="0.55"/><key ageMonth="12.5" value="0.77"/><key ageMonth="17.5" value="0.9"/><key ageMonth="22.5" value="0.98"/><key ageMonth="39" value="1"/></growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.2"/>
-			<buyPrice><key ageMonth="0" value="60"/><key ageMonth="12" value="1185"/></buyPrice>
+			<!-- RLRM 1.5 prices on valueAnchor and reads neither curve: they stay for the base game and other mods -->
+			<buyPrice><key ageMonth="0" value="60"/><key ageMonth="12" value="1180"/></buyPrice>
 			<sellPrice><key ageMonth="0" value="40"/><key ageMonth="6" value="390"/><key ageMonth="24" value="1365"/></sellPrice>
-			<transportPrice><key ageMonth="0" value="40"/><key ageMonth="6" value="100"/><key ageMonth="12" value="150"/></transportPrice>
+			<transportPrice><key ageMonth="0" value="12"/><key ageMonth="6" value="28"/><key ageMonth="24" value="27"/></transportPrice>
 			<input>
 				<straw><key ageMonth="0" value="5"/><key ageMonth="6" value="20"/></straw>
-				<water><key ageMonth="0" value="8"/><key ageMonth="6" value="35"/><key ageMonth="24" value="74"/></water>
+				<water><key ageMonth="0" value="8"/><key ageMonth="6" value="34"/><key ageMonth="24" value="74"/></water>
 				<food><key ageMonth="0" value="14"/><key ageMonth="6" value="52"/><key ageMonth="24" value="95"/></food>
 			</input>
 			<output>
@@ -174,7 +186,8 @@
 				<liquidManure><key ageMonth="0" value="33"/><key ageMonth="6" value="81"/></liquidManure>
 			</output>
 		</subType>
-		<subType subType="BOAR_HYBRID" fillTypeName="BOAR_HYBRID" gender="male" minWeight="1.44" targetWeight="215.0" maxWeight="1260.0" breed="HYBRID">
+		<subType subType="BOAR_HYBRID" fillTypeName="BOAR_HYBRID" gender="male" minWeight="1.44" targetWeight="335.0" maxWeight="505.0" breed="HYBRID">
+			<valueAnchor meat="611"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="19" image="store/pigHybridBaby.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|1|2" earTagLeft="0|0|0|0|0|0|0|1|1" earTagRight="0|0|0|0|0|0|0|2|0|0"><!-- newborn -->
 					<description>$l10n_pigbreed_desc_hybrid</description>
@@ -202,10 +215,12 @@
 				</visual>
 			</visuals>
 			<reproduction minAgeMonth="8" supported="false"/>
+			<growth><key ageMonth="0" value="0"/><key ageMonth="0.9" value="0.02"/><key ageMonth="5.3" value="0.36"/><key ageMonth="7.5" value="0.46"/><key ageMonth="12" value="0.68"/><key ageMonth="18" value="0.82"/><key ageMonth="24" value="0.94"/><key ageMonth="32" value="1"/></growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.2"/>
-			<buyPrice><key ageMonth="0" value="70"/><key ageMonth="12" value="1525"/></buyPrice>
-			<sellPrice><key ageMonth="0" value="50"/><key ageMonth="6" value="470"/><key ageMonth="24" value="1635"/></sellPrice>
-			<transportPrice><key ageMonth="0" value="40"/><key ageMonth="6" value="130"/><key ageMonth="12" value="255"/></transportPrice>
+			<!-- RLRM 1.5 prices on valueAnchor and reads neither curve: they stay for the base game and other mods -->
+			<buyPrice><key ageMonth="0" value="70"/><key ageMonth="12" value="1520"/></buyPrice>
+			<sellPrice><key ageMonth="0" value="50"/><key ageMonth="6" value="470"/><key ageMonth="24" value="1630"/></sellPrice>
+			<transportPrice><key ageMonth="0" value="15"/><key ageMonth="6" value="34"/><key ageMonth="24" value="33"/></transportPrice>
 			<input>
 				<straw><key ageMonth="0" value="5"/><key ageMonth="6" value="20"/></straw>
 				<water><key ageMonth="0" value="8"/><key ageMonth="6" value="35"/><key ageMonth="24" value="80"/></water>
@@ -213,12 +228,13 @@
 			</input>
 			<output>
 				<manure><key ageMonth="0" value="17"/><key ageMonth="6" value="46"/></manure>
-				<liquidManure><key ageMonth="0" value="37"/><key ageMonth="6" value="85"/></liquidManure>
+				<liquidManure><key ageMonth="0" value="36"/><key ageMonth="6" value="85"/></liquidManure>
 			</output>
 		</subType>
 
-		<!-- ===== Duroc | commercial | sow 170 kg, boar 230 kg | litter 10 (max 14) | coats: duroc ===== -->
-		<subType subType="PIG_DUROC" fillTypeName="PIG_DUROC" gender="female" minWeight="1.5" targetWeight="170.0" maxWeight="1080.0" breed="DUROC">
+		<!-- ===== Duroc | commercial | sow 280 kg, boar 360 kg | litter 10 (max 14) | coats: duroc ===== -->
+		<subType subType="PIG_DUROC" fillTypeName="PIG_DUROC" gender="female" minWeight="1.5" targetWeight="280.0" maxWeight="420.0" breed="DUROC">
+			<valueAnchor meat="488" herd="2198"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="19" image="store/pigDurocBaby.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|1|2" earTagLeft="0|0|0|0|0|0|0|1|1" earTagRight="0|0|0|0|0|0|0|2|0|0"><!-- newborn -->
 					<description>$l10n_pigbreed_desc_duroc</description>
@@ -249,10 +265,12 @@
 				</visual>
 			</visuals>
 			<reproduction minAgeMonth="6" durationMonth="4" minHealthFactor="0.75"/>
+			<growth><key ageMonth="0" value="0"/><key ageMonth="0.9" value="0.02"/><key ageMonth="6" value="0.44"/><key ageMonth="7.4" value="0.55"/><key ageMonth="12.5" value="0.77"/><key ageMonth="17.5" value="0.9"/><key ageMonth="22.5" value="0.98"/><key ageMonth="39" value="1"/></growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.2"/>
-			<buyPrice><key ageMonth="0" value="60"/><key ageMonth="12" value="1240"/></buyPrice>
+			<!-- RLRM 1.5 prices on valueAnchor and reads neither curve: they stay for the base game and other mods -->
+			<buyPrice><key ageMonth="0" value="60"/><key ageMonth="12" value="1235"/></buyPrice>
 			<sellPrice><key ageMonth="0" value="45"/><key ageMonth="6" value="450"/><key ageMonth="24" value="1580"/></sellPrice>
-			<transportPrice><key ageMonth="0" value="40"/><key ageMonth="6" value="100"/><key ageMonth="12" value="150"/></transportPrice>
+			<transportPrice><key ageMonth="0" value="14"/><key ageMonth="6" value="32"/></transportPrice>
 			<input>
 				<straw><key ageMonth="0" value="5"/><key ageMonth="6" value="20"/></straw>
 				<water><key ageMonth="0" value="8"/><key ageMonth="6" value="36"/><key ageMonth="24" value="77"/></water>
@@ -263,7 +281,8 @@
 				<liquidManure><key ageMonth="0" value="36"/><key ageMonth="6" value="87"/></liquidManure>
 			</output>
 		</subType>
-		<subType subType="BOAR_DUROC" fillTypeName="BOAR_DUROC" gender="male" minWeight="1.54" targetWeight="230.0" maxWeight="1350.0" breed="DUROC">
+		<subType subType="BOAR_DUROC" fillTypeName="BOAR_DUROC" gender="male" minWeight="1.54" targetWeight="360.0" maxWeight="540.0" breed="DUROC">
+			<valueAnchor meat="760"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="19" image="store/pigDurocBaby.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|1|2" earTagLeft="0|0|0|0|0|0|0|1|1" earTagRight="0|0|0|0|0|0|0|2|0|0"><!-- newborn -->
 					<description>$l10n_pigbreed_desc_duroc</description>
@@ -291,10 +310,12 @@
 				</visual>
 			</visuals>
 			<reproduction minAgeMonth="8" supported="false"/>
+			<growth><key ageMonth="0" value="0"/><key ageMonth="0.9" value="0.02"/><key ageMonth="5.3" value="0.36"/><key ageMonth="7.5" value="0.46"/><key ageMonth="12" value="0.68"/><key ageMonth="18" value="0.82"/><key ageMonth="24" value="0.94"/><key ageMonth="32" value="1"/></growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.2"/>
+			<!-- RLRM 1.5 prices on valueAnchor and reads neither curve: they stay for the base game and other mods -->
 			<buyPrice><key ageMonth="0" value="80"/><key ageMonth="12" value="1690"/></buyPrice>
-			<sellPrice><key ageMonth="0" value="60"/><key ageMonth="6" value="580"/><key ageMonth="24" value="2015"/></sellPrice>
-			<transportPrice><key ageMonth="0" value="40"/><key ageMonth="6" value="130"/><key ageMonth="12" value="265"/></transportPrice>
+			<sellPrice><key ageMonth="0" value="60"/><key ageMonth="6" value="580"/><key ageMonth="24" value="2010"/></sellPrice>
+			<transportPrice><key ageMonth="0" value="18"/><key ageMonth="6" value="41"/><key ageMonth="24" value="40"/></transportPrice>
 			<input>
 				<straw><key ageMonth="0" value="5"/><key ageMonth="6" value="21"/></straw>
 				<water><key ageMonth="0" value="9"/><key ageMonth="6" value="38"/><key ageMonth="24" value="87"/></water>
@@ -306,8 +327,9 @@
 			</output>
 		</subType>
 
-		<!-- ===== Pietrain | commercial | sow 160 kg, boar 215 kg | litter 10 (max 13) | coats: pietrain ===== -->
-		<subType subType="PIG_PIETRAIN" fillTypeName="PIG_PIETRAIN" gender="female" minWeight="1.4" targetWeight="160.0" maxWeight="1020.0" breed="PIETRAIN">
+		<!-- ===== Pietrain | commercial | sow 265 kg, boar 335 kg | litter 10 (max 13) | coats: pietrain ===== -->
+		<subType subType="PIG_PIETRAIN" fillTypeName="PIG_PIETRAIN" gender="female" minWeight="1.4" targetWeight="265.0" maxWeight="400.0" breed="PIETRAIN">
+			<valueAnchor meat="483" herd="2176"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="10" image="store/pigPietrainBaby.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|1|2" earTagLeft="0|0|0|0|0|0|0|1|1" earTagRight="0|0|0|0|0|0|0|2|0|0"><!-- newborn -->
 					<description>$l10n_pigbreed_desc_pietrain</description>
@@ -338,21 +360,24 @@
 				</visual>
 			</visuals>
 			<reproduction minAgeMonth="6" durationMonth="4" minHealthFactor="0.75"/>
+			<growth><key ageMonth="0" value="0"/><key ageMonth="0.9" value="0.02"/><key ageMonth="6" value="0.44"/><key ageMonth="7.4" value="0.55"/><key ageMonth="12.5" value="0.77"/><key ageMonth="17.5" value="0.9"/><key ageMonth="22.5" value="0.98"/><key ageMonth="39" value="1"/></growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.2"/>
+			<!-- RLRM 1.5 prices on valueAnchor and reads neither curve: they stay for the base game and other mods -->
 			<buyPrice><key ageMonth="0" value="60"/><key ageMonth="12" value="1235"/></buyPrice>
-			<sellPrice><key ageMonth="0" value="45"/><key ageMonth="6" value="445"/><key ageMonth="24" value="1565"/></sellPrice>
-			<transportPrice><key ageMonth="0" value="40"/><key ageMonth="6" value="100"/><key ageMonth="12" value="150"/></transportPrice>
+			<sellPrice><key ageMonth="0" value="45"/><key ageMonth="6" value="450"/><key ageMonth="24" value="1570"/></sellPrice>
+			<transportPrice><key ageMonth="0" value="14"/><key ageMonth="6" value="32"/><key ageMonth="24" value="31"/></transportPrice>
 			<input>
 				<straw><key ageMonth="0" value="5"/><key ageMonth="6" value="20"/></straw>
-				<water><key ageMonth="0" value="8"/><key ageMonth="6" value="33"/><key ageMonth="24" value="71"/></water>
+				<water><key ageMonth="0" value="8"/><key ageMonth="6" value="33"/><key ageMonth="24" value="72"/></water>
 				<food><key ageMonth="0" value="14"/><key ageMonth="6" value="51"/><key ageMonth="24" value="93"/></food>
 			</input>
 			<output>
 				<manure><key ageMonth="0" value="14"/><key ageMonth="6" value="42"/></manure>
-				<liquidManure><key ageMonth="0" value="32"/><key ageMonth="6" value="79"/></liquidManure>
+				<liquidManure><key ageMonth="0" value="33"/><key ageMonth="6" value="79"/></liquidManure>
 			</output>
 		</subType>
-		<subType subType="BOAR_PIETRAIN" fillTypeName="BOAR_PIETRAIN" gender="male" minWeight="1.44" targetWeight="215.0" maxWeight="1260.0" breed="PIETRAIN">
+		<subType subType="BOAR_PIETRAIN" fillTypeName="BOAR_PIETRAIN" gender="male" minWeight="1.44" targetWeight="335.0" maxWeight="505.0" breed="PIETRAIN">
+			<valueAnchor meat="739"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="10" image="store/pigPietrainBaby.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|1|2" earTagLeft="0|0|0|0|0|0|0|1|1" earTagRight="0|0|0|0|0|0|0|2|0|0"><!-- newborn -->
 					<description>$l10n_pigbreed_desc_pietrain</description>
@@ -380,10 +405,12 @@
 				</visual>
 			</visuals>
 			<reproduction minAgeMonth="8" supported="false"/>
+			<growth><key ageMonth="0" value="0"/><key ageMonth="0.9" value="0.02"/><key ageMonth="5.3" value="0.36"/><key ageMonth="7.5" value="0.46"/><key ageMonth="12" value="0.68"/><key ageMonth="18" value="0.82"/><key ageMonth="24" value="0.94"/><key ageMonth="32" value="1"/></growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.2"/>
-			<buyPrice><key ageMonth="0" value="80"/><key ageMonth="12" value="1675"/></buyPrice>
-			<sellPrice><key ageMonth="0" value="60"/><key ageMonth="6" value="570"/><key ageMonth="24" value="1980"/></sellPrice>
-			<transportPrice><key ageMonth="0" value="40"/><key ageMonth="6" value="130"/><key ageMonth="12" value="255"/></transportPrice>
+			<!-- RLRM 1.5 prices on valueAnchor and reads neither curve: they stay for the base game and other mods -->
+			<buyPrice><key ageMonth="0" value="75"/><key ageMonth="12" value="1665"/></buyPrice>
+			<sellPrice><key ageMonth="0" value="60"/><key ageMonth="6" value="570"/><key ageMonth="24" value="1970"/></sellPrice>
+			<transportPrice><key ageMonth="0" value="18"/><key ageMonth="6" value="41"/><key ageMonth="24" value="39"/></transportPrice>
 			<input>
 				<straw><key ageMonth="0" value="5"/><key ageMonth="6" value="20"/></straw>
 				<water><key ageMonth="0" value="8"/><key ageMonth="6" value="35"/><key ageMonth="24" value="81"/></water>
@@ -391,12 +418,13 @@
 			</input>
 			<output>
 				<manure><key ageMonth="0" value="18"/><key ageMonth="6" value="47"/></manure>
-				<liquidManure><key ageMonth="0" value="37"/><key ageMonth="6" value="87"/></liquidManure>
+				<liquidManure><key ageMonth="0" value="37"/><key ageMonth="6" value="86"/></liquidManure>
 			</output>
 		</subType>
 
-		<!-- ===== Hampshire | commercial | sow 165 kg, boar 215 kg | litter 10 (max 14) | coats: hampshire ===== -->
-		<subType subType="PIG_HAMPSHIRE" fillTypeName="PIG_HAMPSHIRE" gender="female" minWeight="1.45" targetWeight="165.0" maxWeight="1050.0" breed="HAMPSHIRE">
+		<!-- ===== Hampshire | commercial | sow 275 kg, boar 335 kg | litter 10 (max 14) | coats: hampshire ===== -->
+		<subType subType="PIG_HAMPSHIRE" fillTypeName="PIG_HAMPSHIRE" gender="female" minWeight="1.45" targetWeight="275.0" maxWeight="415.0" breed="HAMPSHIRE">
+			<valueAnchor meat="458" herd="2063"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="10" image="store/pigHampshireBaby.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|1|2" earTagLeft="0|0|0|0|0|0|0|1|1" earTagRight="0|0|0|0|0|0|0|2|0|0"><!-- newborn -->
 					<description>$l10n_pigbreed_desc_hampshire</description>
@@ -427,21 +455,24 @@
 				</visual>
 			</visuals>
 			<reproduction minAgeMonth="6" durationMonth="4" minHealthFactor="0.75"/>
+			<growth><key ageMonth="0" value="0"/><key ageMonth="0.9" value="0.02"/><key ageMonth="6" value="0.44"/><key ageMonth="7.4" value="0.55"/><key ageMonth="12.5" value="0.77"/><key ageMonth="17.5" value="0.9"/><key ageMonth="22.5" value="0.98"/><key ageMonth="39" value="1"/></growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.2"/>
-			<buyPrice><key ageMonth="0" value="60"/><key ageMonth="12" value="1155"/></buyPrice>
-			<sellPrice><key ageMonth="0" value="40"/><key ageMonth="6" value="420"/><key ageMonth="24" value="1470"/></sellPrice>
-			<transportPrice><key ageMonth="0" value="40"/><key ageMonth="6" value="100"/><key ageMonth="12" value="150"/></transportPrice>
+			<!-- RLRM 1.5 prices on valueAnchor and reads neither curve: they stay for the base game and other mods -->
+			<buyPrice><key ageMonth="0" value="60"/><key ageMonth="12" value="1165"/></buyPrice>
+			<sellPrice><key ageMonth="0" value="40"/><key ageMonth="6" value="425"/><key ageMonth="24" value="1480"/></sellPrice>
+			<transportPrice><key ageMonth="0" value="12"/><key ageMonth="6" value="30"/></transportPrice>
 			<input>
 				<straw><key ageMonth="0" value="5"/><key ageMonth="6" value="20"/></straw>
-				<water><key ageMonth="0" value="8"/><key ageMonth="6" value="34"/><key ageMonth="24" value="74"/></water>
-				<food><key ageMonth="0" value="15"/><key ageMonth="6" value="53"/><key ageMonth="24" value="97"/></food>
+				<water><key ageMonth="0" value="8"/><key ageMonth="6" value="35"/><key ageMonth="24" value="74"/></water>
+				<food><key ageMonth="0" value="15"/><key ageMonth="6" value="54"/><key ageMonth="24" value="98"/></food>
 			</input>
 			<output>
 				<manure><key ageMonth="0" value="15"/><key ageMonth="6" value="44"/></manure>
-				<liquidManure><key ageMonth="0" value="34"/><key ageMonth="6" value="82"/></liquidManure>
+				<liquidManure><key ageMonth="0" value="34"/><key ageMonth="6" value="83"/></liquidManure>
 			</output>
 		</subType>
-		<subType subType="BOAR_HAMPSHIRE" fillTypeName="BOAR_HAMPSHIRE" gender="male" minWeight="1.49" targetWeight="215.0" maxWeight="1260.0" breed="HAMPSHIRE">
+		<subType subType="BOAR_HAMPSHIRE" fillTypeName="BOAR_HAMPSHIRE" gender="male" minWeight="1.49" targetWeight="335.0" maxWeight="505.0" breed="HAMPSHIRE">
+			<valueAnchor meat="675"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="10" image="store/pigHampshireBaby.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|1|2" earTagLeft="0|0|0|0|0|0|0|1|1" earTagRight="0|0|0|0|0|0|0|2|0|0"><!-- newborn -->
 					<description>$l10n_pigbreed_desc_hampshire</description>
@@ -469,14 +500,16 @@
 				</visual>
 			</visuals>
 			<reproduction minAgeMonth="8" supported="false"/>
+			<growth><key ageMonth="0" value="0"/><key ageMonth="0.9" value="0.02"/><key ageMonth="5.3" value="0.36"/><key ageMonth="7.5" value="0.46"/><key ageMonth="12" value="0.68"/><key ageMonth="18" value="0.82"/><key ageMonth="24" value="0.94"/><key ageMonth="32" value="1"/></growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.2"/>
-			<buyPrice><key ageMonth="0" value="70"/><key ageMonth="12" value="1525"/></buyPrice>
-			<sellPrice><key ageMonth="0" value="55"/><key ageMonth="6" value="520"/><key ageMonth="24" value="1810"/></sellPrice>
-			<transportPrice><key ageMonth="0" value="40"/><key ageMonth="6" value="130"/><key ageMonth="12" value="255"/></transportPrice>
+			<!-- RLRM 1.5 prices on valueAnchor and reads neither curve: they stay for the base game and other mods -->
+			<buyPrice><key ageMonth="0" value="70"/><key ageMonth="12" value="1520"/></buyPrice>
+			<sellPrice><key ageMonth="0" value="55"/><key ageMonth="6" value="520"/><key ageMonth="24" value="1800"/></sellPrice>
+			<transportPrice><key ageMonth="0" value="16"/><key ageMonth="6" value="37"/><key ageMonth="24" value="36"/></transportPrice>
 			<input>
 				<straw><key ageMonth="0" value="5"/><key ageMonth="6" value="20"/></straw>
-				<water><key ageMonth="0" value="8"/><key ageMonth="6" value="36"/><key ageMonth="24" value="82"/></water>
-				<food><key ageMonth="0" value="15"/><key ageMonth="6" value="55"/><key ageMonth="24" value="111"/></food>
+				<water><key ageMonth="0" value="8"/><key ageMonth="6" value="36"/><key ageMonth="24" value="81"/></water>
+				<food><key ageMonth="0" value="15"/><key ageMonth="6" value="55"/><key ageMonth="24" value="110"/></food>
 			</input>
 			<output>
 				<manure><key ageMonth="0" value="18"/><key ageMonth="6" value="48"/></manure>
@@ -484,8 +517,9 @@
 			</output>
 		</subType>
 
-		<!-- ===== Tamworth | heritage | sow 150 kg, boar 195 kg | litter 8 (max 12) | coats: tamworth ===== -->
-		<subType subType="PIG_TAMWORTH" fillTypeName="PIG_TAMWORTH" gender="female" minWeight="1.3" targetWeight="150.0" maxWeight="950.0" breed="TAMWORTH">
+		<!-- ===== Tamworth | heritage | sow 250 kg, boar 305 kg | litter 8 (max 12) | coats: tamworth ===== -->
+		<subType subType="PIG_TAMWORTH" fillTypeName="PIG_TAMWORTH" gender="female" minWeight="1.3" targetWeight="250.0" maxWeight="375.0" breed="TAMWORTH">
+			<valueAnchor meat="456" herd="2054"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="10" image="store/pigTamworthBaby.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|1|2" earTagLeft="0|0|0|0|0|0|0|1|1" earTagRight="0|0|0|0|0|0|0|2|0|0"><!-- newborn -->
 					<description>$l10n_pigbreed_desc_tamworth</description>
@@ -516,21 +550,24 @@
 				</visual>
 			</visuals>
 			<reproduction minAgeMonth="7" durationMonth="4" minHealthFactor="0.75"/>
+			<growth><key ageMonth="0" value="0"/><key ageMonth="0.9" value="0.02"/><key ageMonth="6" value="0.44"/><key ageMonth="7.4" value="0.55"/><key ageMonth="12.5" value="0.77"/><key ageMonth="17.5" value="0.9"/><key ageMonth="22.5" value="0.98"/><key ageMonth="39" value="1"/></growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.2"/>
-			<buyPrice><key ageMonth="0" value="60"/><key ageMonth="12" value="1170"/></buyPrice>
-			<sellPrice><key ageMonth="0" value="40"/><key ageMonth="6" value="420"/><key ageMonth="24" value="1480"/></sellPrice>
-			<transportPrice><key ageMonth="0" value="40"/><key ageMonth="6" value="95"/><key ageMonth="12" value="145"/></transportPrice>
+			<!-- RLRM 1.5 prices on valueAnchor and reads neither curve: they stay for the base game and other mods -->
+			<buyPrice><key ageMonth="0" value="60"/><key ageMonth="12" value="1180"/></buyPrice>
+			<sellPrice><key ageMonth="0" value="45"/><key ageMonth="6" value="425"/><key ageMonth="24" value="1490"/></sellPrice>
+			<transportPrice><key ageMonth="0" value="14"/><key ageMonth="6" value="30"/></transportPrice>
 			<input>
 				<straw><key ageMonth="0" value="5"/><key ageMonth="6" value="19"/></straw>
-				<water><key ageMonth="0" value="8"/><key ageMonth="6" value="33"/><key ageMonth="24" value="72"/></water>
+				<water><key ageMonth="0" value="8"/><key ageMonth="6" value="34"/><key ageMonth="24" value="72"/></water>
 				<food><key ageMonth="0" value="15"/><key ageMonth="6" value="54"/><key ageMonth="24" value="98"/></food>
 			</input>
 			<output>
 				<manure><key ageMonth="0" value="15"/><key ageMonth="6" value="44"/></manure>
-				<liquidManure><key ageMonth="0" value="34"/><key ageMonth="6" value="83"/></liquidManure>
+				<liquidManure><key ageMonth="0" value="34"/><key ageMonth="6" value="84"/></liquidManure>
 			</output>
 		</subType>
-		<subType subType="BOAR_TAMWORTH" fillTypeName="BOAR_TAMWORTH" gender="male" minWeight="1.34" targetWeight="195.0" maxWeight="1140.0" breed="TAMWORTH">
+		<subType subType="BOAR_TAMWORTH" fillTypeName="BOAR_TAMWORTH" gender="male" minWeight="1.34" targetWeight="305.0" maxWeight="460.0" breed="TAMWORTH">
+			<valueAnchor meat="673"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="10" image="store/pigTamworthBaby.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|1|2" earTagLeft="0|0|0|0|0|0|0|1|1" earTagRight="0|0|0|0|0|0|0|2|0|0"><!-- newborn -->
 					<description>$l10n_pigbreed_desc_tamworth</description>
@@ -558,12 +595,14 @@
 				</visual>
 			</visuals>
 			<reproduction minAgeMonth="9" supported="false"/>
+			<growth><key ageMonth="0" value="0"/><key ageMonth="0.9" value="0.02"/><key ageMonth="5.3" value="0.36"/><key ageMonth="7.5" value="0.46"/><key ageMonth="12" value="0.68"/><key ageMonth="18" value="0.82"/><key ageMonth="24" value="0.94"/><key ageMonth="32" value="1"/></growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.2"/>
+			<!-- RLRM 1.5 prices on valueAnchor and reads neither curve: they stay for the base game and other mods -->
 			<buyPrice><key ageMonth="0" value="70"/><key ageMonth="12" value="1545"/></buyPrice>
-			<sellPrice><key ageMonth="0" value="55"/><key ageMonth="6" value="520"/><key ageMonth="24" value="1815"/></sellPrice>
-			<transportPrice><key ageMonth="0" value="40"/><key ageMonth="6" value="120"/><key ageMonth="12" value="245"/></transportPrice>
+			<sellPrice><key ageMonth="0" value="55"/><key ageMonth="6" value="520"/><key ageMonth="24" value="1810"/></sellPrice>
+			<transportPrice><key ageMonth="0" value="16"/><key ageMonth="6" value="37"/><key ageMonth="24" value="36"/></transportPrice>
 			<input>
-				<straw><key ageMonth="0" value="5"/><key ageMonth="6" value="20"/></straw>
+				<straw><key ageMonth="0" value="5"/><key ageMonth="6" value="19"/></straw>
 				<water><key ageMonth="0" value="8"/><key ageMonth="6" value="35"/><key ageMonth="24" value="79"/></water>
 				<food><key ageMonth="0" value="15"/><key ageMonth="6" value="56"/><key ageMonth="24" value="111"/></food>
 			</input>
@@ -573,8 +612,9 @@
 			</output>
 		</subType>
 
-		<!-- ===== Gloucestershire Old Spots | heritage | sow 160 kg, boar 205 kg | litter 9 (max 13) | coats: old_spots ===== -->
-		<subType subType="PIG_OLD_SPOTS" fillTypeName="PIG_OLD_SPOTS" gender="female" minWeight="1.35" targetWeight="160.0" maxWeight="1020.0" breed="OLD_SPOTS">
+		<!-- ===== Gloucestershire Old Spots | heritage | sow 265 kg, boar 320 kg | litter 9 (max 13) | coats: old_spots ===== -->
+		<subType subType="PIG_OLD_SPOTS" fillTypeName="PIG_OLD_SPOTS" gender="female" minWeight="1.35" targetWeight="265.0" maxWeight="400.0" breed="OLD_SPOTS">
+			<valueAnchor meat="483" herd="2270"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="22" image="store/pigOldSpotsBaby.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|1|2" earTagLeft="0|0|0|0|0|0|0|1|1" earTagRight="0|0|0|0|0|0|0|2|0|0"><!-- newborn -->
 					<description>$l10n_pigbreed_desc_old_spots</description>
@@ -605,21 +645,24 @@
 				</visual>
 			</visuals>
 			<reproduction minAgeMonth="7" durationMonth="4" minHealthFactor="0.75"/>
+			<growth><key ageMonth="0" value="0"/><key ageMonth="0.9" value="0.02"/><key ageMonth="6" value="0.44"/><key ageMonth="7.4" value="0.55"/><key ageMonth="12.5" value="0.77"/><key ageMonth="17.5" value="0.9"/><key ageMonth="22.5" value="0.98"/><key ageMonth="39" value="1"/></growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.2"/>
+			<!-- RLRM 1.5 prices on valueAnchor and reads neither curve: they stay for the base game and other mods -->
 			<buyPrice><key ageMonth="0" value="65"/><key ageMonth="12" value="1290"/></buyPrice>
-			<sellPrice><key ageMonth="0" value="45"/><key ageMonth="6" value="445"/><key ageMonth="24" value="1565"/></sellPrice>
-			<transportPrice><key ageMonth="0" value="40"/><key ageMonth="6" value="100"/><key ageMonth="12" value="150"/></transportPrice>
+			<sellPrice><key ageMonth="0" value="45"/><key ageMonth="6" value="450"/><key ageMonth="24" value="1570"/></sellPrice>
+			<transportPrice><key ageMonth="0" value="14"/><key ageMonth="6" value="32"/><key ageMonth="24" value="31"/></transportPrice>
 			<input>
 				<straw><key ageMonth="0" value="5"/><key ageMonth="6" value="20"/></straw>
 				<water><key ageMonth="0" value="8"/><key ageMonth="6" value="35"/><key ageMonth="24" value="75"/></water>
-				<food><key ageMonth="0" value="15"/><key ageMonth="6" value="56"/><key ageMonth="24" value="103"/></food>
+				<food><key ageMonth="0" value="15"/><key ageMonth="6" value="57"/><key ageMonth="24" value="103"/></food>
 			</input>
 			<output>
 				<manure><key ageMonth="0" value="15"/><key ageMonth="6" value="46"/></manure>
 				<liquidManure><key ageMonth="0" value="36"/><key ageMonth="6" value="87"/></liquidManure>
 			</output>
 		</subType>
-		<subType subType="BOAR_OLD_SPOTS" fillTypeName="BOAR_OLD_SPOTS" gender="male" minWeight="1.39" targetWeight="205.0" maxWeight="1200.0" breed="OLD_SPOTS">
+		<subType subType="BOAR_OLD_SPOTS" fillTypeName="BOAR_OLD_SPOTS" gender="male" minWeight="1.39" targetWeight="320.0" maxWeight="480.0" breed="OLD_SPOTS">
+			<valueAnchor meat="706"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="22" image="store/pigOldSpotsBaby.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|1|2" earTagLeft="0|0|0|0|0|0|0|1|1" earTagRight="0|0|0|0|0|0|0|2|0|0"><!-- newborn -->
 					<description>$l10n_pigbreed_desc_old_spots</description>
@@ -647,14 +690,16 @@
 				</visual>
 			</visuals>
 			<reproduction minAgeMonth="9" supported="false"/>
+			<growth><key ageMonth="0" value="0"/><key ageMonth="0.9" value="0.02"/><key ageMonth="5.3" value="0.36"/><key ageMonth="7.5" value="0.46"/><key ageMonth="12" value="0.68"/><key ageMonth="18" value="0.82"/><key ageMonth="24" value="0.94"/><key ageMonth="32" value="1"/></growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.2"/>
-			<buyPrice><key ageMonth="0" value="80"/><key ageMonth="12" value="1680"/></buyPrice>
-			<sellPrice><key ageMonth="0" value="55"/><key ageMonth="6" value="545"/><key ageMonth="24" value="1895"/></sellPrice>
-			<transportPrice><key ageMonth="0" value="40"/><key ageMonth="6" value="125"/><key ageMonth="12" value="250"/></transportPrice>
+			<!-- RLRM 1.5 prices on valueAnchor and reads neither curve: they stay for the base game and other mods -->
+			<buyPrice><key ageMonth="0" value="80"/><key ageMonth="12" value="1675"/></buyPrice>
+			<sellPrice><key ageMonth="0" value="55"/><key ageMonth="6" value="545"/><key ageMonth="24" value="1890"/></sellPrice>
+			<transportPrice><key ageMonth="0" value="16"/><key ageMonth="6" value="39"/><key ageMonth="24" value="38"/></transportPrice>
 			<input>
 				<straw><key ageMonth="0" value="5"/><key ageMonth="6" value="20"/></straw>
 				<water><key ageMonth="0" value="8"/><key ageMonth="6" value="36"/><key ageMonth="24" value="82"/></water>
-				<food><key ageMonth="0" value="16"/><key ageMonth="6" value="58"/><key ageMonth="24" value="116"/></food>
+				<food><key ageMonth="0" value="16"/><key ageMonth="6" value="58"/><key ageMonth="24" value="115"/></food>
 			</input>
 			<output>
 				<manure><key ageMonth="0" value="19"/><key ageMonth="6" value="50"/></manure>
@@ -662,8 +707,9 @@
 			</output>
 		</subType>
 
-		<!-- ===== British Saddleback | heritage | sow 165 kg, boar 210 kg | litter 11 (max 15) | coats: saddleback ===== -->
-		<subType subType="PIG_SADDLEBACK" fillTypeName="PIG_SADDLEBACK" gender="female" minWeight="1.4" targetWeight="165.0" maxWeight="1050.0" breed="SADDLEBACK">
+		<!-- ===== British Saddleback | heritage | sow 275 kg, boar 330 kg | litter 11 (max 15) | coats: saddleback ===== -->
+		<subType subType="PIG_SADDLEBACK" fillTypeName="PIG_SADDLEBACK" gender="female" minWeight="1.4" targetWeight="275.0" maxWeight="415.0" breed="SADDLEBACK">
+			<valueAnchor meat="458" herd="2161"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="22" image="store/pigSaddlebackBaby.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|1|2" earTagLeft="0|0|0|0|0|0|0|1|1" earTagRight="0|0|0|0|0|0|0|2|0|0"><!-- newborn -->
 					<description>$l10n_pigbreed_desc_saddleback</description>
@@ -694,21 +740,24 @@
 				</visual>
 			</visuals>
 			<reproduction minAgeMonth="7" durationMonth="4" minHealthFactor="0.75"/>
+			<growth><key ageMonth="0" value="0"/><key ageMonth="0.9" value="0.02"/><key ageMonth="6" value="0.44"/><key ageMonth="7.4" value="0.55"/><key ageMonth="12.5" value="0.77"/><key ageMonth="17.5" value="0.9"/><key ageMonth="22.5" value="0.98"/><key ageMonth="39" value="1"/></growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.2"/>
-			<buyPrice><key ageMonth="0" value="60"/><key ageMonth="12" value="1210"/></buyPrice>
-			<sellPrice><key ageMonth="0" value="40"/><key ageMonth="6" value="420"/><key ageMonth="24" value="1470"/></sellPrice>
-			<transportPrice><key ageMonth="0" value="40"/><key ageMonth="6" value="100"/><key ageMonth="12" value="150"/></transportPrice>
+			<!-- RLRM 1.5 prices on valueAnchor and reads neither curve: they stay for the base game and other mods -->
+			<buyPrice><key ageMonth="0" value="60"/><key ageMonth="12" value="1220"/></buyPrice>
+			<sellPrice><key ageMonth="0" value="40"/><key ageMonth="6" value="425"/><key ageMonth="24" value="1480"/></sellPrice>
+			<transportPrice><key ageMonth="0" value="12"/><key ageMonth="6" value="30"/></transportPrice>
 			<input>
 				<straw><key ageMonth="0" value="5"/><key ageMonth="6" value="20"/></straw>
-				<water><key ageMonth="0" value="8"/><key ageMonth="6" value="35"/><key ageMonth="24" value="75"/></water>
-				<food><key ageMonth="0" value="15"/><key ageMonth="6" value="55"/><key ageMonth="24" value="100"/></food>
+				<water><key ageMonth="0" value="8"/><key ageMonth="6" value="35"/><key ageMonth="24" value="76"/></water>
+				<food><key ageMonth="0" value="15"/><key ageMonth="6" value="55"/><key ageMonth="24" value="101"/></food>
 			</input>
 			<output>
 				<manure><key ageMonth="0" value="15"/><key ageMonth="6" value="45"/></manure>
-				<liquidManure><key ageMonth="0" value="35"/><key ageMonth="6" value="85"/></liquidManure>
+				<liquidManure><key ageMonth="0" value="35"/><key ageMonth="6" value="86"/></liquidManure>
 			</output>
 		</subType>
-		<subType subType="BOAR_SADDLEBACK" fillTypeName="BOAR_SADDLEBACK" gender="male" minWeight="1.44" targetWeight="210.0" maxWeight="1230.0" breed="SADDLEBACK">
+		<subType subType="BOAR_SADDLEBACK" fillTypeName="BOAR_SADDLEBACK" gender="male" minWeight="1.44" targetWeight="330.0" maxWeight="495.0" breed="SADDLEBACK">
+			<valueAnchor meat="665"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="22" image="store/pigSaddlebackBaby.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|1|2" earTagLeft="0|0|0|0|0|0|0|1|1" earTagRight="0|0|0|0|0|0|0|2|0|0"><!-- newborn -->
 					<description>$l10n_pigbreed_desc_saddleback</description>
@@ -736,13 +785,15 @@
 				</visual>
 			</visuals>
 			<reproduction minAgeMonth="9" supported="false"/>
+			<growth><key ageMonth="0" value="0"/><key ageMonth="0.9" value="0.02"/><key ageMonth="5.3" value="0.36"/><key ageMonth="7.5" value="0.46"/><key ageMonth="12" value="0.68"/><key ageMonth="18" value="0.82"/><key ageMonth="24" value="0.94"/><key ageMonth="32" value="1"/></growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.2"/>
-			<buyPrice><key ageMonth="0" value="75"/><key ageMonth="12" value="1570"/></buyPrice>
-			<sellPrice><key ageMonth="0" value="55"/><key ageMonth="6" value="510"/><key ageMonth="24" value="1770"/></sellPrice>
-			<transportPrice><key ageMonth="0" value="40"/><key ageMonth="6" value="125"/><key ageMonth="12" value="255"/></transportPrice>
+			<!-- RLRM 1.5 prices on valueAnchor and reads neither curve: they stay for the base game and other mods -->
+			<buyPrice><key ageMonth="0" value="75"/><key ageMonth="12" value="1575"/></buyPrice>
+			<sellPrice><key ageMonth="0" value="55"/><key ageMonth="6" value="510"/><key ageMonth="24" value="1775"/></sellPrice>
+			<transportPrice><key ageMonth="0" value="16"/><key ageMonth="6" value="36"/></transportPrice>
 			<input>
 				<straw><key ageMonth="0" value="5"/><key ageMonth="6" value="20"/></straw>
-				<water><key ageMonth="0" value="8"/><key ageMonth="6" value="36"/><key ageMonth="24" value="81"/></water>
+				<water><key ageMonth="0" value="8"/><key ageMonth="6" value="36"/><key ageMonth="24" value="82"/></water>
 				<food><key ageMonth="0" value="15"/><key ageMonth="6" value="56"/><key ageMonth="24" value="112"/></food>
 			</input>
 			<output>
@@ -751,8 +802,9 @@
 			</output>
 		</subType>
 
-		<!-- ===== Large Black | heritage | sow 175 kg, boar 220 kg | litter 10 (max 14) | coats: large_black ===== -->
-		<subType subType="PIG_LARGE_BLACK" fillTypeName="PIG_LARGE_BLACK" gender="female" minWeight="1.4" targetWeight="175.0" maxWeight="1110.0" breed="LARGE_BLACK">
+		<!-- ===== Large Black | heritage | sow 290 kg, boar 345 kg | litter 10 (max 14) | coats: large_black ===== -->
+		<subType subType="PIG_LARGE_BLACK" fillTypeName="PIG_LARGE_BLACK" gender="female" minWeight="1.4" targetWeight="290.0" maxWeight="435.0" breed="LARGE_BLACK">
+			<valueAnchor meat="505" herd="2482"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="22" image="store/pigLargeBlackBaby.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|1|2" earTagLeft="0|0|0|0|0|0|0|1|1" earTagRight="0|0|0|0|0|0|0|2|0|0"><!-- newborn -->
 					<description>$l10n_pigbreed_desc_large_black</description>
@@ -783,21 +835,24 @@
 				</visual>
 			</visuals>
 			<reproduction minAgeMonth="7" durationMonth="4" minHealthFactor="0.75"/>
+			<growth><key ageMonth="0" value="0"/><key ageMonth="0.9" value="0.02"/><key ageMonth="6" value="0.44"/><key ageMonth="7.4" value="0.55"/><key ageMonth="12.5" value="0.77"/><key ageMonth="17.5" value="0.9"/><key ageMonth="22.5" value="0.98"/><key ageMonth="39" value="1"/></growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.2"/>
+			<!-- RLRM 1.5 prices on valueAnchor and reads neither curve: they stay for the base game and other mods -->
 			<buyPrice><key ageMonth="0" value="70"/><key ageMonth="12" value="1385"/></buyPrice>
-			<sellPrice><key ageMonth="0" value="45"/><key ageMonth="6" value="465"/><key ageMonth="24" value="1625"/></sellPrice>
-			<transportPrice><key ageMonth="0" value="40"/><key ageMonth="6" value="105"/><key ageMonth="12" value="155"/></transportPrice>
+			<sellPrice><key ageMonth="0" value="45"/><key ageMonth="6" value="465"/><key ageMonth="24" value="1630"/></sellPrice>
+			<transportPrice><key ageMonth="0" value="14"/><key ageMonth="6" value="33"/></transportPrice>
 			<input>
 				<straw><key ageMonth="0" value="5"/><key ageMonth="6" value="21"/></straw>
-				<water><key ageMonth="0" value="9"/><key ageMonth="6" value="37"/><key ageMonth="24" value="80"/></water>
-				<food><key ageMonth="0" value="16"/><key ageMonth="6" value="60"/><key ageMonth="24" value="110"/></food>
+				<water><key ageMonth="0" value="9"/><key ageMonth="6" value="38"/><key ageMonth="24" value="81"/></water>
+				<food><key ageMonth="0" value="17"/><key ageMonth="6" value="61"/><key ageMonth="24" value="110"/></food>
 			</input>
 			<output>
-				<manure><key ageMonth="0" value="16"/><key ageMonth="6" value="49"/></manure>
-				<liquidManure><key ageMonth="0" value="38"/><key ageMonth="6" value="93"/></liquidManure>
+				<manure><key ageMonth="0" value="17"/><key ageMonth="6" value="50"/></manure>
+				<liquidManure><key ageMonth="0" value="39"/><key ageMonth="6" value="94"/></liquidManure>
 			</output>
 		</subType>
-		<subType subType="BOAR_LARGE_BLACK" fillTypeName="BOAR_LARGE_BLACK" gender="male" minWeight="1.44" targetWeight="220.0" maxWeight="1290.0" breed="LARGE_BLACK">
+		<subType subType="BOAR_LARGE_BLACK" fillTypeName="BOAR_LARGE_BLACK" gender="male" minWeight="1.44" targetWeight="345.0" maxWeight="520.0" breed="LARGE_BLACK">
+			<valueAnchor meat="728"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="22" image="store/pigLargeBlackBaby.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|1|2" earTagLeft="0|0|0|0|0|0|0|1|1" earTagRight="0|0|0|0|0|0|0|2|0|0"><!-- newborn -->
 					<description>$l10n_pigbreed_desc_large_black</description>
@@ -825,23 +880,26 @@
 				</visual>
 			</visuals>
 			<reproduction minAgeMonth="9" supported="false"/>
+			<growth><key ageMonth="0" value="0"/><key ageMonth="0.9" value="0.02"/><key ageMonth="5.3" value="0.36"/><key ageMonth="7.5" value="0.46"/><key ageMonth="12" value="0.68"/><key ageMonth="18" value="0.82"/><key ageMonth="24" value="0.94"/><key ageMonth="32" value="1"/></growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.2"/>
+			<!-- RLRM 1.5 prices on valueAnchor and reads neither curve: they stay for the base game and other mods -->
 			<buyPrice><key ageMonth="0" value="85"/><key ageMonth="12" value="1780"/></buyPrice>
-			<sellPrice><key ageMonth="0" value="60"/><key ageMonth="6" value="555"/><key ageMonth="24" value="1935"/></sellPrice>
-			<transportPrice><key ageMonth="0" value="40"/><key ageMonth="6" value="130"/><key ageMonth="12" value="260"/></transportPrice>
+			<sellPrice><key ageMonth="0" value="60"/><key ageMonth="6" value="560"/><key ageMonth="24" value="1935"/></sellPrice>
+			<transportPrice><key ageMonth="0" value="18"/><key ageMonth="6" value="40"/><key ageMonth="24" value="39"/></transportPrice>
 			<input>
 				<straw><key ageMonth="0" value="5"/><key ageMonth="6" value="21"/></straw>
-				<water><key ageMonth="0" value="9"/><key ageMonth="6" value="38"/><key ageMonth="24" value="86"/></water>
+				<water><key ageMonth="0" value="9"/><key ageMonth="6" value="38"/><key ageMonth="24" value="87"/></water>
 				<food><key ageMonth="0" value="17"/><key ageMonth="6" value="61"/><key ageMonth="24" value="122"/></food>
 			</input>
 			<output>
 				<manure><key ageMonth="0" value="20"/><key ageMonth="6" value="53"/></manure>
-				<liquidManure><key ageMonth="0" value="42"/><key ageMonth="6" value="97"/></liquidManure>
+				<liquidManure><key ageMonth="0" value="42"/><key ageMonth="6" value="98"/></liquidManure>
 			</output>
 		</subType>
 
-		<!-- ===== Oxford Sandy and Black | heritage | sow 145 kg, boar 185 kg | litter 9 (max 12) | coats: oxford_sandy_black ===== -->
-		<subType subType="PIG_OXFORD_SANDY_BLACK" fillTypeName="PIG_OXFORD_SANDY_BLACK" gender="female" minWeight="1.3" targetWeight="145.0" maxWeight="920.0" breed="OXFORD_SANDY_BLACK">
+		<!-- ===== Oxford Sandy and Black | heritage | sow 240 kg, boar 290 kg | litter 9 (max 12) | coats: oxford_sandy_black ===== -->
+		<subType subType="PIG_OXFORD_SANDY_BLACK" fillTypeName="PIG_OXFORD_SANDY_BLACK" gender="female" minWeight="1.3" targetWeight="240.0" maxWeight="360.0" breed="OXFORD_SANDY_BLACK">
+			<valueAnchor meat="438" herd="2145"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="19" image="store/pigOxfordSandyBlackBaby.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|1|2" earTagLeft="0|0|0|0|0|0|0|1|1" earTagRight="0|0|0|0|0|0|0|2|0|0"><!-- newborn -->
 					<description>$l10n_pigbreed_desc_oxford_sandy_black</description>
@@ -872,21 +930,24 @@
 				</visual>
 			</visuals>
 			<reproduction minAgeMonth="7" durationMonth="4" minHealthFactor="0.75"/>
+			<growth><key ageMonth="0" value="0"/><key ageMonth="0.9" value="0.02"/><key ageMonth="6" value="0.44"/><key ageMonth="7.4" value="0.55"/><key ageMonth="12.5" value="0.77"/><key ageMonth="17.5" value="0.9"/><key ageMonth="22.5" value="0.98"/><key ageMonth="39" value="1"/></growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.2"/>
+			<!-- RLRM 1.5 prices on valueAnchor and reads neither curve: they stay for the base game and other mods -->
 			<buyPrice><key ageMonth="0" value="60"/><key ageMonth="12" value="1240"/></buyPrice>
 			<sellPrice><key ageMonth="0" value="40"/><key ageMonth="6" value="410"/><key ageMonth="24" value="1435"/></sellPrice>
-			<transportPrice><key ageMonth="0" value="35"/><key ageMonth="6" value="95"/><key ageMonth="12" value="140"/></transportPrice>
+			<transportPrice><key ageMonth="0" value="12"/><key ageMonth="6" value="29"/></transportPrice>
 			<input>
 				<straw><key ageMonth="0" value="5"/><key ageMonth="6" value="19"/></straw>
 				<water><key ageMonth="0" value="7"/><key ageMonth="6" value="33"/><key ageMonth="24" value="70"/></water>
-				<food><key ageMonth="0" value="14"/><key ageMonth="6" value="52"/><key ageMonth="24" value="95"/></food>
+				<food><key ageMonth="0" value="14"/><key ageMonth="6" value="53"/><key ageMonth="24" value="95"/></food>
 			</input>
 			<output>
 				<manure><key ageMonth="0" value="14"/><key ageMonth="6" value="43"/></manure>
 				<liquidManure><key ageMonth="0" value="33"/><key ageMonth="6" value="81"/></liquidManure>
 			</output>
 		</subType>
-		<subType subType="BOAR_OXFORD_SANDY_BLACK" fillTypeName="BOAR_OXFORD_SANDY_BLACK" gender="male" minWeight="1.34" targetWeight="185.0" maxWeight="1080.0" breed="OXFORD_SANDY_BLACK">
+		<subType subType="BOAR_OXFORD_SANDY_BLACK" fillTypeName="BOAR_OXFORD_SANDY_BLACK" gender="male" minWeight="1.34" targetWeight="290.0" maxWeight="435.0" breed="OXFORD_SANDY_BLACK">
+			<valueAnchor meat="640"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="19" image="store/pigOxfordSandyBlackBaby.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|1|2" earTagLeft="0|0|0|0|0|0|0|1|1" earTagRight="0|0|0|0|0|0|0|2|0|0"><!-- newborn -->
 					<description>$l10n_pigbreed_desc_oxford_sandy_black</description>
@@ -914,23 +975,26 @@
 				</visual>
 			</visuals>
 			<reproduction minAgeMonth="9" supported="false"/>
+			<growth><key ageMonth="0" value="0"/><key ageMonth="0.9" value="0.02"/><key ageMonth="5.3" value="0.36"/><key ageMonth="7.5" value="0.46"/><key ageMonth="12" value="0.68"/><key ageMonth="18" value="0.82"/><key ageMonth="24" value="0.94"/><key ageMonth="32" value="1"/></growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.2"/>
-			<buyPrice><key ageMonth="0" value="75"/><key ageMonth="12" value="1610"/></buyPrice>
+			<!-- RLRM 1.5 prices on valueAnchor and reads neither curve: they stay for the base game and other mods -->
+			<buyPrice><key ageMonth="0" value="75"/><key ageMonth="12" value="1615"/></buyPrice>
 			<sellPrice><key ageMonth="0" value="50"/><key ageMonth="6" value="500"/><key ageMonth="24" value="1730"/></sellPrice>
-			<transportPrice><key ageMonth="0" value="40"/><key ageMonth="6" value="120"/><key ageMonth="12" value="235"/></transportPrice>
+			<transportPrice><key ageMonth="0" value="15"/><key ageMonth="6" value="36"/><key ageMonth="24" value="35"/></transportPrice>
 			<input>
 				<straw><key ageMonth="0" value="5"/><key ageMonth="6" value="19"/></straw>
 				<water><key ageMonth="0" value="8"/><key ageMonth="6" value="33"/><key ageMonth="24" value="76"/></water>
-				<food><key ageMonth="0" value="15"/><key ageMonth="6" value="53"/><key ageMonth="24" value="107"/></food>
+				<food><key ageMonth="0" value="15"/><key ageMonth="6" value="54"/><key ageMonth="24" value="107"/></food>
 			</input>
 			<output>
-				<manure><key ageMonth="0" value="17"/><key ageMonth="6" value="47"/></manure>
+				<manure><key ageMonth="0" value="18"/><key ageMonth="6" value="47"/></manure>
 				<liquidManure><key ageMonth="0" value="37"/><key ageMonth="6" value="86"/></liquidManure>
 			</output>
 		</subType>
 
-		<!-- ===== Middle White | heritage | sow 125 kg, boar 160 kg | litter 9 (max 12) | coats: middle_white ===== -->
-		<subType subType="PIG_MIDDLE_WHITE" fillTypeName="PIG_MIDDLE_WHITE" gender="female" minWeight="1.2" targetWeight="125.0" maxWeight="800.0" breed="MIDDLE_WHITE">
+		<!-- ===== Middle White | heritage | sow 205 kg, boar 250 kg | litter 9 (max 12) | coats: middle_white ===== -->
+		<subType subType="PIG_MIDDLE_WHITE" fillTypeName="PIG_MIDDLE_WHITE" gender="female" minWeight="1.2" targetWeight="205.0" maxWeight="310.0" breed="MIDDLE_WHITE">
+			<valueAnchor meat="341" herd="1829"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="13" image="store/pigMiddleWhiteBaby.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|1|2" earTagLeft="0|0|0|0|0|0|0|1|1" earTagRight="0|0|0|0|0|0|0|2|0|0"><!-- newborn -->
 					<description>$l10n_pigbreed_desc_middle_white</description>
@@ -961,10 +1025,12 @@
 				</visual>
 			</visuals>
 			<reproduction minAgeMonth="6" durationMonth="4" minHealthFactor="0.75"/>
+			<growth><key ageMonth="0" value="0"/><key ageMonth="0.9" value="0.02"/><key ageMonth="6" value="0.44"/><key ageMonth="7.4" value="0.55"/><key ageMonth="12.5" value="0.77"/><key ageMonth="17.5" value="0.9"/><key ageMonth="22.5" value="0.98"/><key ageMonth="39" value="1"/></growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.2"/>
-			<buyPrice><key ageMonth="0" value="55"/><key ageMonth="12" value="1100"/></buyPrice>
-			<sellPrice><key ageMonth="0" value="35"/><key ageMonth="6" value="325"/><key ageMonth="24" value="1145"/></sellPrice>
-			<transportPrice><key ageMonth="0" value="35"/><key ageMonth="6" value="85"/><key ageMonth="12" value="130"/></transportPrice>
+			<!-- RLRM 1.5 prices on valueAnchor and reads neither curve: they stay for the base game and other mods -->
+			<buyPrice><key ageMonth="0" value="55"/><key ageMonth="12" value="1095"/></buyPrice>
+			<sellPrice><key ageMonth="0" value="35"/><key ageMonth="6" value="325"/><key ageMonth="24" value="1140"/></sellPrice>
+			<transportPrice><key ageMonth="0" value="10"/><key ageMonth="6" value="23"/></transportPrice>
 			<input>
 				<straw><key ageMonth="0" value="4"/><key ageMonth="6" value="17"/></straw>
 				<water><key ageMonth="0" value="6"/><key ageMonth="6" value="28"/><key ageMonth="24" value="59"/></water>
@@ -972,10 +1038,11 @@
 			</input>
 			<output>
 				<manure><key ageMonth="0" value="12"/><key ageMonth="6" value="35"/></manure>
-				<liquidManure><key ageMonth="0" value="27"/><key ageMonth="6" value="66"/></liquidManure>
+				<liquidManure><key ageMonth="0" value="27"/><key ageMonth="6" value="65"/></liquidManure>
 			</output>
 		</subType>
-		<subType subType="BOAR_MIDDLE_WHITE" fillTypeName="BOAR_MIDDLE_WHITE" gender="male" minWeight="1.24" targetWeight="160.0" maxWeight="940.0" breed="MIDDLE_WHITE">
+		<subType subType="BOAR_MIDDLE_WHITE" fillTypeName="BOAR_MIDDLE_WHITE" gender="male" minWeight="1.24" targetWeight="250.0" maxWeight="375.0" breed="MIDDLE_WHITE">
+			<valueAnchor meat="504"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="13" image="store/pigMiddleWhiteBaby.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|1|2" earTagLeft="0|0|0|0|0|0|0|1|1" earTagRight="0|0|0|0|0|0|0|2|0|0"><!-- newborn -->
 					<description>$l10n_pigbreed_desc_middle_white</description>
@@ -1003,10 +1070,12 @@
 				</visual>
 			</visuals>
 			<reproduction minAgeMonth="8" supported="false"/>
+			<growth><key ageMonth="0" value="0"/><key ageMonth="0.9" value="0.02"/><key ageMonth="5.3" value="0.36"/><key ageMonth="7.5" value="0.46"/><key ageMonth="12" value="0.68"/><key ageMonth="18" value="0.82"/><key ageMonth="24" value="0.94"/><key ageMonth="32" value="1"/></growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.2"/>
+			<!-- RLRM 1.5 prices on valueAnchor and reads neither curve: they stay for the base game and other mods -->
 			<buyPrice><key ageMonth="0" value="65"/><key ageMonth="12" value="1435"/></buyPrice>
 			<sellPrice><key ageMonth="0" value="40"/><key ageMonth="6" value="400"/><key ageMonth="24" value="1385"/></sellPrice>
-			<transportPrice><key ageMonth="0" value="35"/><key ageMonth="6" value="110"/><key ageMonth="12" value="220"/></transportPrice>
+			<transportPrice><key ageMonth="0" value="12"/><key ageMonth="6" value="29"/><key ageMonth="24" value="28"/></transportPrice>
 			<input>
 				<straw><key ageMonth="0" value="4"/><key ageMonth="6" value="18"/></straw>
 				<water><key ageMonth="0" value="6"/><key ageMonth="6" value="28"/><key ageMonth="24" value="65"/></water>
@@ -1018,8 +1087,10 @@
 			</output>
 		</subType>
 
-		<!-- ===== Kunekune | heritage | sow 60 kg, boar 80 kg | litter 7 (max 10) | coats: kunekune_ginger, kunekune_cream, kunekune_black, kunekune_black_white, kunekune_brown ===== -->
-		<subType subType="PIG_KUNEKUNE" fillTypeName="PIG_KUNEKUNE" gender="female" minWeight="0.8" targetWeight="60.0" maxWeight="380.0" breed="KUNEKUNE">
+		<!-- ===== Kunekune | heritage | sow 100 kg, boar 125 kg | litter 7 (max 10) | coats: kunekune_ginger, kunekune_cream, kunekune_black, kunekune_black_white, kunekune_brown ===== -->
+		<subType subType="PIG_KUNEKUNE" fillTypeName="PIG_KUNEKUNE" gender="female" minWeight="0.8" targetWeight="100.0" maxWeight="150.0" breed="KUNEKUNE">
+			<valueMeat finishAgeMonth="9"/>
+			<valueAnchor meat="99" herd="545"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="16" image="store/pigKunekuneBaby.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|1|2" earTagLeft="0|0|0|0|0|0|0|1|1" earTagRight="0|0|0|0|0|0|0|2|0|0"><!-- newborn -->
 					<description>$l10n_pigbreed_desc_kunekune</description>
@@ -1050,13 +1121,15 @@
 				</visual>
 			</visuals>
 			<reproduction minAgeMonth="7" durationMonth="4" minHealthFactor="0.75"/>
+			<growth><key ageMonth="0" value="0"/><key ageMonth="2" value="0.12"/><key ageMonth="6.8" value="0.55"/><key ageMonth="9" value="0.61"/><key ageMonth="24" value="0.9"/><key ageMonth="33" value="1"/></growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.2"/>
+			<!-- RLRM 1.5 prices on valueAnchor and reads neither curve: they stay for the base game and other mods -->
 			<buyPrice><key ageMonth="0" value="15"/><key ageMonth="12" value="270"/></buyPrice>
-			<sellPrice><key ageMonth="0" value="5"/><key ageMonth="6" value="70"/><key ageMonth="24" value="255"/></sellPrice>
-			<transportPrice><key ageMonth="0" value="25"/><key ageMonth="6" value="60"/><key ageMonth="12" value="90"/></transportPrice>
+			<sellPrice><key ageMonth="0" value="5"/><key ageMonth="6" value="75"/><key ageMonth="24" value="255"/></sellPrice>
+			<transportPrice><key ageMonth="0" value="2"/><key ageMonth="6" value="5"/></transportPrice>
 			<input>
 				<straw><key ageMonth="0" value="3"/><key ageMonth="6" value="12"/></straw>
-				<water><key ageMonth="0" value="4"/><key ageMonth="6" value="16"/><key ageMonth="24" value="33"/></water>
+				<water><key ageMonth="0" value="4"/><key ageMonth="6" value="16"/><key ageMonth="24" value="34"/></water>
 				<food><key ageMonth="0" value="6"/><key ageMonth="6" value="23"/><key ageMonth="24" value="42"/></food>
 			</input>
 			<output>
@@ -1064,7 +1137,9 @@
 				<liquidManure><key ageMonth="0" value="15"/><key ageMonth="6" value="36"/></liquidManure>
 			</output>
 		</subType>
-		<subType subType="BOAR_KUNEKUNE" fillTypeName="BOAR_KUNEKUNE" gender="male" minWeight="0.82" targetWeight="80.0" maxWeight="470.0" breed="KUNEKUNE">
+		<subType subType="BOAR_KUNEKUNE" fillTypeName="BOAR_KUNEKUNE" gender="male" minWeight="0.82" targetWeight="125.0" maxWeight="190.0" breed="KUNEKUNE">
+			<valueMeat finishAgeMonth="9"/>
+			<valueAnchor meat="144"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="16" image="store/pigKunekuneBaby.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|1|2" earTagLeft="0|0|0|0|0|0|0|1|1" earTagRight="0|0|0|0|0|0|0|2|0|0"><!-- newborn -->
 					<description>$l10n_pigbreed_desc_kunekune</description>
@@ -1092,13 +1167,15 @@
 				</visual>
 			</visuals>
 			<reproduction minAgeMonth="7" supported="false"/>
+			<growth><key ageMonth="0" value="0"/><key ageMonth="2" value="0.09"/><key ageMonth="12" value="0.71"/><key ageMonth="30" value="1"/></growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.2"/>
-			<buyPrice><key ageMonth="0" value="15"/><key ageMonth="12" value="365"/></buyPrice>
+			<!-- RLRM 1.5 prices on valueAnchor and reads neither curve: they stay for the base game and other mods -->
+			<buyPrice><key ageMonth="0" value="15"/><key ageMonth="12" value="360"/></buyPrice>
 			<sellPrice><key ageMonth="0" value="10"/><key ageMonth="6" value="90"/><key ageMonth="24" value="320"/></sellPrice>
-			<transportPrice><key ageMonth="0" value="25"/><key ageMonth="6" value="80"/><key ageMonth="12" value="155"/></transportPrice>
+			<transportPrice><key ageMonth="0" value="3"/><key ageMonth="6" value="6"/></transportPrice>
 			<input>
 				<straw><key ageMonth="0" value="3"/><key ageMonth="6" value="12"/></straw>
-				<water><key ageMonth="0" value="4"/><key ageMonth="6" value="16"/><key ageMonth="24" value="38"/></water>
+				<water><key ageMonth="0" value="4"/><key ageMonth="6" value="16"/><key ageMonth="24" value="37"/></water>
 				<food><key ageMonth="0" value="7"/><key ageMonth="6" value="24"/><key ageMonth="24" value="49"/></food>
 			</input>
 			<output>

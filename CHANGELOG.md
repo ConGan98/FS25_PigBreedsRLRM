@@ -1,6 +1,30 @@
 # Changelog
 
-## 0.1.0.0
+## 0.1.1.0 — 2026-12-23
+
+### Changed
+- **Prices for RLRM 1.5.** RLRM 1.5 values each pig on its meat and, for a sow, on her worth as breeding
+  stock, instead of reading the price off a list by age. Every breed in the pack now has its own values,
+  worked out the way RLRM prices its own pigs:
+  - A 6-month gilt sold for meat is worth 341 (Middle White) to 505 (Large Black), and a boar of the same
+    age more. A Kunekune is valued for meat at 9 months, at 99.
+  - A sow in pig at two years is worth 1829 (Middle White) to 2482 (Large Black), and 545 for a Kunekune.
+    The Large White and Hybrid mother lines and every heritage breed but the Tamworth carry a breeding
+    premium.
+- **Real weights.** RLRM 1.5's Landrace sow now grows to 272.5 kg instead of 165, so the pack's breeds moved
+  with it: a Large White sow grows to 295 kg (was 180) and a Kunekune sow to 100 kg (was 60). Feed, water,
+  straw and manure are unchanged.
+- **Growth curves.** Piglets now grow on RLRM 1.5's Landrace growth curve, fast at first, instead of in a
+  straight line. The Kunekune grows slowly, on RLRM's Black Pied curve. The heaviest a pig can get is 1.5
+  times its grown weight.
+- **Transport fees** follow RLRM 1.5: about 2 to 41 a pig, down from 25 to 265.
+- **Needs RLRM 1.5** for these prices (made for 1.5.0.0). With an older RLRM the prices
+  won't match the README table.
+- After updating, refresh the animal dealer so its stock is made at the new weights. In an existing save,
+  your pigs keep their old, lighter weights and grow into the new ones. Until they do, a pig sold for meat
+  fetches less.
+
+## 0.1.0.0 — 2026-12-04
 
 The first version.
 
